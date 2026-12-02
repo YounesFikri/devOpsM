@@ -36,18 +36,18 @@ jobs:
         with:
           path: site
 
-    deploy:
-      needs: extract
-      runs-on: ubuntu-latest
-      permissions:
-        pages: write
-        id-token: write
-      environment:
-        name: github-pages
-        url: ${{ steps.deployement.outputs.page_url }}
-      steps:
-        - id: deployement
-          uses: actions/deploy-pages@v4
-        
+  deploy:
+    needs: extract
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployement.outputs.page_url }}
+    steps:
+      - id: deployement
+        uses: actions/deploy-pages@v4
+      
 
 
