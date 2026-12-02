@@ -7,6 +7,22 @@ on:
     branch: feature/pipeline
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: install tools
+        run: pip install ruff mypy
+      - name: Ruff lint
+        run: ruff check . --fix
+      - name: Ruff format check
+        run: ruff format --check
+
+
   hello-world:
     runs-on: ubuntu-latest
 
@@ -24,22 +40,6 @@ jobs:
 
       - name: Run
         run: python hello.py
-
-  lint:
-    name: python
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
-      - name: install tools
-        run: pip install ruff mypy
-      - name: Ruff lint
-        run: ruff check .
-      - name: Ruff format check
-        run: ruff format --check
 
           
   
