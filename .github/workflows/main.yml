@@ -17,10 +17,10 @@ jobs:
           python-version: '3.12'
       - name: install tools
         run: pip install ruff mypy
-      - name: Fix imports
-        run: ruff check --select I --fix
+
       - name: Ruff lint
         run: ruff check . 
+
       - name: Ruff format check
         run: ruff format --check
 
