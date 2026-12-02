@@ -27,7 +27,7 @@ jobs:
         - name: Setup Python
           uses: actions/setup-python@v4
           with:
-            python-version: '3.15'
+            python-version: '3.12'
         - name: installing python dependencies
           run: pip install dotenv
 
@@ -36,17 +36,21 @@ jobs:
 
     Branch-Switch:
       needs: Division-test
+      if: github.event_name == 'push' && github.ref_name != 'Prod'
       runs-on: ubuntu-latest
-     
-
       steps:
         - name: Checkout code
           uses: actions/checkout@v4
           with:
             fetch-depth: 0
+            token: ${{ secrets.PUSH_TOKEN }}
 
         - name: switch
           run: |
-            git checkout Prod
-            git push
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            if [ "${{ github.ref_name }}" = "Dev" ]; then NEXT=Val; else NEXT=Prod; fi
+            git checkout "$NEXT"
+            git merge "origin/${{ github.ref_name }}" --no-edit
+            git push origin "$NEXT"
 
